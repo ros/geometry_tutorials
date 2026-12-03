@@ -31,11 +31,12 @@ class DynamicFrameBroadcaster(Node):
         self.timer = self.create_timer(0.1, self.broadcast_timer_callback)
 
     def broadcast_timer_callback(self):
-        seconds, _ = self.get_clock().now().seconds_nanoseconds()
-        x = seconds * math.pi
+        now = self.get_clock().now()
+        # Use the time with its fraction of a second, so that carrot1 moves smoothly
+        x = now.nanoseconds / 1e9 * math.pi
 
         t = TransformStamped()
-        t.header.stamp = self.get_clock().now().to_msg()
+        t.header.stamp = now.to_msg()
         t.header.frame_id = 'turtle1'
         t.child_frame_id = 'carrot1'
         t.transform.translation.x = 10 * math.sin(x)
