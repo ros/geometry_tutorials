@@ -230,5 +230,4 @@ The message filter only calls the callback when the transform from ``world`` to 
 
 * ``static_turtle_tf2_broadcaster`` accepts exactly its seven arguments: with ``--ros-args`` it prints its usage and exits, so it can't be renamed or started from a launch file.
   Use ``static_transform_publisher`` from ``tf2_ros`` for that.
-* ``turtle_tf2_message_broadcaster`` creates new publishers every second, so ``turtle_tf2_message_filter`` logs each point several times.
 * ``dynamic_frame_tf2_broadcaster`` uses the time in whole seconds, so ``carrot1`` jumps instead of moving on a circle.
