@@ -173,16 +173,14 @@ In a second terminal, drive ``turtle1``:
 6. A moving frame
 -----------------
 
-``turtle_tf2_dynamic_frame_demo.launch.py`` does the same with ``dynamic_frame_tf2_broadcaster``, which moves ``carrot1`` around ``turtle1``, 10 m away:
+``turtle_tf2_dynamic_frame_demo.launch.py`` does the same with ``dynamic_frame_tf2_broadcaster``, which moves ``carrot1`` around ``turtle1`` on a circle of 10 m, one turn every 2 seconds:
 
 .. code-block:: console
 
    $ ros2 launch turtle_tf2_py turtle_tf2_dynamic_frame_demo.launch.py
 
-``turtle2`` chases ``carrot1`` but can't reach it.
-The Python broadcaster uses the time in whole seconds, so ``carrot1`` jumps every second between 10 m to the left and 10 m to the right of ``turtle1``.
-In ``turtle_tf2_cpp``, ``carrot1`` moves on a circle.
-The translation of ``carrot1`` in ``turtle1`` alternates between ``[0.000, 10.000, 0.000]`` and ``[0.000, -10.000, 0.000]``:
+``turtle2`` chases ``carrot1`` but can't reach it, as ``carrot1`` moves faster than ``turtle2``.
+The translation of ``carrot1`` in ``turtle1`` changes, but its distance stays 10 m:
 
 .. code-block:: console
 
@@ -231,4 +229,3 @@ The message filter only calls the callback when the transform from ``world`` to 
 * ``static_turtle_tf2_broadcaster`` accepts exactly its seven arguments: with ``--ros-args`` it prints its usage and exits, so it can't be renamed or started from a launch file.
   Use ``static_transform_publisher`` from ``tf2_ros`` for that.
 * ``turtle_tf2_message_broadcaster`` creates new publishers every second, so ``turtle_tf2_message_filter`` logs each point several times.
-* ``dynamic_frame_tf2_broadcaster`` uses the time in whole seconds, so ``carrot1`` jumps instead of moving on a circle.
