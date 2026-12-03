@@ -108,6 +108,8 @@ Stop the demo with ``Ctrl+C``.
 
    $ ros2 run turtle_tf2_cpp static_turtle_tf2_broadcaster mystaticturtle 0 0 1 0 0 0
 
+ROS arguments go after the seven arguments, for example to rename the node: ``--ros-args -r __node:=my_static_broadcaster``.
+
 The transform is published once, on ``/tf_static``, which keeps it for the late subscribers:
 
 .. code-block:: console
@@ -208,6 +210,4 @@ The message filter only calls the callback when the transform from ``world`` to 
 8. Known issues
 ---------------
 
-* ``static_turtle_tf2_broadcaster`` accepts exactly its seven arguments: with ``--ros-args`` it prints its usage and exits, so it can't be renamed or started from a launch file.
-  Use ``static_transform_publisher`` from ``tf2_ros`` for that.
 * ``turtle_tf2_message_broadcaster`` creates new publishers every second, so ``turtle_tf2_message_filter`` logs each point several times.
