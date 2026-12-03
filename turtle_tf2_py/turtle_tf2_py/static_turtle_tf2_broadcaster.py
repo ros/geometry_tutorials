@@ -22,6 +22,7 @@ import numpy as np
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.utilities import remove_ros_args
 
 from tf2_ros.static_transform_broadcaster import StaticTransformBroadcaster
 
@@ -94,21 +95,22 @@ class StaticFramePublisher(Node):
 def main():
     logger = rclpy.logging.get_logger('logger')
 
-    # obtain parameters from command line arguments
-    if len(sys.argv) != 8:
+    # obtain parameters from command line arguments, ignoring the ROS arguments
+    args = remove_ros_args(sys.argv)
+    if len(args) != 8:
         logger.info('Invalid number of parameters. Usage: \n'
-                    '$ ros2 run turtle_tf2_py static_turtle_tf2_broadcaster'
+                    '$ ros2 run turtle_tf2_py static_turtle_tf2_broadcaster '
                     'child_frame_name x y z roll pitch yaw')
         sys.exit(1)
 
-    if sys.argv[1] == 'world':
+    if args[1] == 'world':
         logger.info('Your static turtle name cannot be "world"')
         sys.exit(2)
 
     try:
         with rclpy.init():
             # pass parameters and initialize node
-            node = StaticFramePublisher(sys.argv)
+            node = StaticFramePublisher(args)
             rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
