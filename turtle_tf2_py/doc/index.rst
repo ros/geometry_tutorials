@@ -135,13 +135,12 @@ Tutorial: `Adding a frame (Python) <https://docs.ros.org/en/rolling/ROS-Framewor
 1.5 dynamic_frame_tf2_broadcaster
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Broadcasts a frame ``carrot1`` that moves around ``turtle1``, 10 m away, at 10 Hz.
+Broadcasts a frame ``carrot1`` that moves around ``turtle1`` on a circle of 10 m, one turn every 2 seconds, at 10 Hz.
 Tutorial: `Adding a frame (Python) <https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Adding-A-Frame-Py.html>`_.
 
 **Published transforms**
 
-* ``turtle1`` → ``carrot1``: x=10·sin(πt), y=10·cos(πt), with t the time in whole seconds.
-  As t is a whole number, ``carrot1`` jumps between 10 m to the left and 10 m to the right of ``turtle1`` every second, instead of moving on a circle like in ``turtle_tf2_cpp``.
+* ``turtle1`` → ``carrot1``: x=10·sin(πt), y=10·cos(πt), with t the time in seconds.
 
 .. _turtle_tf2_message_broadcaster:
 
