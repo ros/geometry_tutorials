@@ -11,6 +11,10 @@
   <license>Apache License, Version 2.0</license>
   <license>BSD</license>
 
+  <url type="website">https://docs.ros.org/en/rolling/p/turtle_tf2_py/</url>
+  <url type="repository">https://github.com/ros/geometry_tutorials</url>
+  <url type="bugtracker">https://github.com/ros/geometry_tutorials/issues</url>
+
   <author email="abilkasov@gmail.com">Shyngyskhan Abilkassov</author>
 
   <exec_depend>geometry_msgs</exec_depend>
