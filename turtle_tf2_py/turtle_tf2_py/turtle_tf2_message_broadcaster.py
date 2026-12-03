@@ -35,22 +35,23 @@ class PointPublisher(Node):
         self.turtle_spawning_service_ready = False
         # if the turtle was successfully spawned
         self.turtle_spawned = False
-        # if the topics of turtle3 can be subscribed
-        self.turtle_pose_cansubscribe = False
 
         self.timer = self.create_timer(1.0, self.on_timer)
 
     def on_timer(self):
         if self.turtle_spawning_service_ready:
-            if self.turtle_spawned:
-                self.turtle_pose_cansubscribe = True
+            if self.result.done():
+                self.get_logger().info(
+                    f'Successfully spawned {self.result.result().name}')
+                self.turtle_spawned = True
+                # Subscribe to turtle3 once it exists, and stop checking the spawn
+                self.vel_pub = self.create_publisher(Twist, 'turtle3/cmd_vel', 10)
+                self.sub = self.create_subscription(
+                    Pose, 'turtle3/pose', self.handle_turtle_pose, 10)
+                self.pub = self.create_publisher(PointStamped, 'turtle3/turtle_point_stamped', 10)
+                self.timer.cancel()
             else:
-                if self.result.done():
-                    self.get_logger().info(
-                        f'Successfully spawned {self.result.result().name}')
-                    self.turtle_spawned = True
-                else:
-                    self.get_logger().info('Spawn is not finished')
+                self.get_logger().info('Spawn is not finished')
         else:
             if self.spawner.service_is_ready():
                 # Initialize request with turtle name and coordinates
@@ -66,11 +67,6 @@ class PointPublisher(Node):
             else:
                 # Check if the service is ready
                 self.get_logger().info('Service is not ready')
-
-        if self.turtle_pose_cansubscribe:
-            self.vel_pub = self.create_publisher(Twist, 'turtle3/cmd_vel', 10)
-            self.sub = self.create_subscription(Pose, 'turtle3/pose', self.handle_turtle_pose, 10)
-            self.pub = self.create_publisher(PointStamped, 'turtle3/turtle_point_stamped', 10)
 
     def handle_turtle_pose(self, msg):
         vel_msg = Twist()
